@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Na'Ana • Login</title>
+
+  <!-- Favicon e fontes (opcional) -->
+  <link rel="icon" href="/imagens/favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root { --bg:#111213; --card:#181a1b; --muted:#a9abad; --border:#2a2d30; }
+    body { background:var(--bg); color:#ececec; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:1rem; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+    .hand { font-family:'Caveat',cursive; transform-origin:left bottom; }
+    @keyframes slideInUp { from{opacity:0; transform:translateY(24px) scale(.98)} to{opacity:1; transform:none} }
+    .anim-in{ animation:slideInUp .45s cubic-bezier(.25,.46,.45,.94) both; }
+    .btn{position:relative; overflow:hidden; transition:transform .12s ease, box-shadow .25s ease}
+    .btn:active{transform:translateY(1px) scale(.99)}
+    .btn::before{content:""; position:absolute; inset:0 auto 0 -30%; width:30%; transform:skewX(-20deg) translateX(-120%);
+      background:linear-gradient(120deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.24) 50%,rgba(255,255,255,0) 100%); transition:transform .6s ease}
+    .btn:hover::before{transform:skewX(-20deg) translateX(320%)}
+    input::placeholder{ color:#8f979e; }
+
+    :root{ --glow-rgb: 255,255,255; }
+    .btn-glow{ box-shadow:0 0 0 0 rgba(var(--glow-rgb),0); transition: box-shadow .45s ease, transform .12s ease; }
+    .btn-glow:hover{ box-shadow: 0 0 24px 6px rgba(var(--glow-rgb), .15), 0 0 3px 1px rgba(var(--glow-rgb), .25) inset; }
+
+    .eye-toggle .icon-eye-open,
+    .eye-toggle .icon-eye-closed{ will-change: opacity, transform; }
+    .eye-toggle[aria-pressed="true"] .icon-eye-open{ opacity:1; transform:scale(1) rotate(0deg); }
+    .eye-toggle[aria-pressed="true"] .icon-eye-closed{ opacity:0; transform:scale(.9) rotate(8deg); pointer-events:none; }
+    .eye-toggle[aria-pressed="false"] .icon-eye-open{ opacity:0; transform:scale(.9) rotate(-8deg); pointer-events:none; }
+    .eye-toggle[aria-pressed="false"] .icon-eye-closed{ opacity:1; transform:scale(1) rotate(0deg); }
+  </style>
+</head>
+<body class="min-h-screen">
+  <main class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 pt-10 md:pt-16 items-center">
+      <div class="hidden md:block anim-in">
+        <img src="https://kxjwrhpqlvwffnkntxdj.supabase.co/storage/v1/object/public/media/Pizza_Dribble.gif"
+             alt="Pizza animada" class="w-full max-w-md rounded-xl shadow-2xl mx-auto opacity-95" />
+      </div>
+
+      <div>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">Bem-vindo</h1>
+        <div class="mt-2 sm:mt-3">
+          <span class="hand inline-block text-3xl sm:text-4xl md:text-5xl text-white/95 -rotate-8 px-2"
+                style="background:linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,0)); border-left:3px solid #fff;">
+            Ao Na'Ana
+          </span>
+        </div>
+
+        <div id="auth-card" class="card p-5 sm:p-6 md:p-7 mt-6 anim-in">
+          <div id="view-login" class="space-y-4">
+            <div class="grid gap-2">
+              <label class="text-sm text-[var(--muted)]">Nome de Usuário</label>
+              <input id="login-name"
+                placeholder="Seu login ou e-mail completo"
+                class="w-full p-3.5 rounded-md bg-[#101315] border border-[var(--border)] text-white focus:border-white outline-none text-center focus:text-left not-italic placeholder:italic" />
+            </div>
+
+            <div class="grid gap-2">
+              <label class="text-sm text-[var(--muted)]">Senha</label>
+              <div class="relative">
+                <input id="login-pass" type="password" placeholder="Sua senha"
+                  class="w-full p-3.5 pr-12 rounded-md bg-[#101315] border border-[var(--border)] text-white focus:border-white outline-none text-center italic placeholder:italic" />
+                <button id="toggle-pass" type="button"
+                  class="eye-toggle absolute inset-y-0 right-0 px-3 grid place-items-center text-white/70 hover:text-white"
+                  aria-label="Mostrar senha" aria-pressed="false" title="Mostrar/ocultar senha">
+                  <span class="relative inline-block w-5 h-5">
+                    <svg class="icon-eye-open absolute inset-0 transition-all duration-200 ease-out" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322c2.29-4.043 6.03-6.322 10-6.322s7.71 2.279 10 6.322c-2.29 4.043-6.03 6.322-10 6.322s-7.71-2.279-10-6.322z"/><circle cx="12" cy="12" r="3.25"/>
+                    </svg>
+                    <svg class="icon-eye-closed absolute inset-0 transition-all duration-200 ease-out" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.584 10.59A3.25 3.25 0 0012 15.25m4.02-1.61A9.86 9.86 0 0022 12c-2.29-4.043-6.03-6.322-10-6.322-1.38 0-2.7.25-3.93.71M6.55 6.56C4.62 7.66 3.03 9.5 2.036 12.322c1.07 1.889 2.515 3.354 4.215 4.39"/>
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+            
+            <p id="login-err" class="text-red-400 text-sm h-5"></p>
+            <button id="btn-login" class="w-full py-3 rounded-lg bg-white text-black font-semibold btn btn-glow">Entrar</button>
+            <div class="flex justify-end">
+              <button id="btn-forgot" class="text-sm text-[var(--muted)] hover:text-white mt-3">Esqueci minha senha</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-root"></div>
+
+  <!-- Scripts (ESM) -->
+  <script type="module" src="./js/supa.js"></script>
+  <script type="module" src="./js/login.js"></script>
+</body>
+</html>
